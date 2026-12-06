@@ -94,3 +94,27 @@ not need a separate CORS configuration. `POST /api/chat` accepts
 `{"message":"..."}` and returns `{"reply":"..."}`. The endpoint currently
 returns a confirmation to demonstrate the connection; replace the response
 logic in `ApiHandler.do_POST` with your model call to generate real summaries.
+
+## Google sign-in
+
+Email and display names are both unique, compared without regard to case. A
+Google account signs in using its verified email and profile name.
+
+1. In Google Cloud Console, create an OAuth client ID for a **Web application**.
+2. Add `http://localhost:5173` under **Authorized JavaScript origins**. Add the
+   exact production frontend origin there as well.
+3. Add the same client ID to the ignored `.env` file beside `server.py`:
+
+   ```dotenv
+   GOOGLE_CLIENT_ID=your-client-id
+   VITE_GOOGLE_CLIENT_ID=your-client-id
+   ```
+
+4. For deployment, configure `GOOGLE_CLIENT_ID` on the Python backend and
+   `VITE_GOOGLE_CLIENT_ID` in the frontend build environment, using the same ID.
+   Restart both processes after changing the values.
+
+The client ID is public; no client secret is used by this sign-in flow. Google
+sign-in is shown only when `VITE_GOOGLE_CLIENT_ID` is configured. If a Google
+profile name is already assigned to another email, sign-in is rejected to
+preserve the one-name/one-email rule.
