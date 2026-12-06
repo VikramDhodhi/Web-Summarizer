@@ -13,7 +13,6 @@ from dotenv import load_dotenv
 import uuid
 import re
 import groq
-import ollama
 from openai import OpenAI
 from groq.types.chat import ChatCompletionMessageParam
 
